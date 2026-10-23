@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "259693647778",
+    "project_id": "dr-plant-6bda1",
+    "storage_bucket": "dr-plant-6bda1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:259693647778:android:75a7a2cf6ecac8d3dc04fb",
+        "android_client_info": {
+          "package_name": "com.example.dr_plant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfoMSDUEAHObnrO4Vc7tWhQrDbIzueJ1s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
