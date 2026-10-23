@@ -47,12 +47,14 @@ class _LoginFormState extends State<LoginForm> {
             CustomTextFormField(
               labelText: 'Email',
               controller: emailController,
+              prefixIcon: Icons.email_outlined,
               validator: Validators.email,
             ),
             const SizedBox(height: AppDimensions.spaceMD),
             CustomTextFormField(
               labelText: 'Password',
               controller: passwordController,
+              prefixIcon: Icons.lock_outline,
               validator: Validators.password,
               obscureText: true,
             ),

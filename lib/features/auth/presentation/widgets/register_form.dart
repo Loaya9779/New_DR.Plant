@@ -51,12 +51,14 @@ class _RegisterFormState extends State<RegisterForm> {
           children: [
             CustomTextFormField(
               labelText: 'Name',
+              prefixIcon: Icons.person,
               controller: nameController,
               validator: Validators.name,
             ),
             SizedBox(height: AppDimensions.spaceMD),
             CustomTextFormField(
               labelText: 'Email',
+              prefixIcon: Icons.email_outlined,
               controller: emailController,
               validator: Validators.email,
             ),
@@ -64,12 +66,14 @@ class _RegisterFormState extends State<RegisterForm> {
             CustomTextFormField(
               labelText: 'Password',
               controller: passwordController,
+              prefixIcon: Icons.lock_outline,
               validator: Validators.password,
               obscureText: true,
             ),
             SizedBox(height: AppDimensions.spaceMD),
             CustomTextFormField(
               labelText: 'Confirm Password',
+              prefixIcon: Icons.lock_outline,
               controller: confirmPasswordController,
               validator: (value) =>
                   Validators.confirmPassword(value, passwordController.text),

@@ -50,7 +50,9 @@ class PlantTriageCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.of(context).pushNamed('/scan');
+                  },
                   icon: const Icon(
                     Icons.camera_alt_outlined,
                     size: AppDimensions.iconSM,

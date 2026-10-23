@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class CustomTextFormField extends StatelessWidget {
+class CustomTextFormField extends StatefulWidget {
   final String labelText;
   final String? hintText;
   final IconData? prefixIcon;
@@ -31,31 +31,61 @@ class CustomTextFormField extends StatelessWidget {
   });
 
   @override
+  State<CustomTextFormField> createState() =>
+      _CustomTextFormFieldState();
+}
+
+class _CustomTextFormFieldState extends State<CustomTextFormField> {
+  late bool _isObscured;
+
+  @override
+  void initState() {
+    super.initState();
+    _isObscured = widget.obscureText;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      obscureText: obscureText,
-      validator: validator,
-      onChanged: onChanged,
-      enabled: enabled,
-      maxLines: obscureText ? 1 : maxLines,
+      controller: widget.controller,
+      keyboardType: widget.keyboardType,
+      obscureText: _isObscured,
+      validator: widget.validator,
+      onChanged: widget.onChanged,
+      enabled: widget.enabled,
+      maxLines: _isObscured || widget.obscureText
+          ? 1
+          : widget.maxLines,
       style: const TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w500,
       ),
-      cursorColor: primaryColor,
+      cursorColor: widget.primaryColor,
       decoration: InputDecoration(
-        labelText: labelText,
-        hintText: hintText,
-        prefixIcon: prefixIcon != null
-            ? Icon(prefixIcon)
+        labelText: widget.labelText,
+        hintText: widget.hintText,
+        prefixIcon: widget.prefixIcon != null
+            ? Icon(widget.prefixIcon)
             : null,
-        suffixIcon: suffixIcon != null
-            ? Icon(suffixIcon)
-            : null,
+        suffixIcon: widget.obscureText
+            ? IconButton(
+                onPressed: () {
+                  setState(() {
+                    _isObscured = !_isObscured;
+                  });
+                },
+                icon: Icon(
+                  _isObscured
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                  color: widget.primaryColor,
+                ),
+              )
+            : widget.suffixIcon != null
+                ? Icon(widget.suffixIcon)
+                : null,
         filled: true,
-        fillColor: primaryColor.withValues(alpha: 0.06),
+        fillColor: widget.primaryColor.withValues(alpha: 0.06),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 18,
@@ -66,21 +96,19 @@ class CustomTextFormField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: primaryColor.withValues(alpha: 0.4),
+            color: widget.primaryColor.withValues(alpha: 0.4),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: primaryColor,
+            color: widget.primaryColor,
             width: 1.5,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
+          borderSide: const BorderSide(color: Colors.red),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

@@ -6,10 +6,7 @@ class HomeCacheService {
 
   Box get _box => Hive.box(boxName);
 
-  Future<void> savePlants(
-    String key,
-    List<PlantModel> plants,
-  ) async {
+  Future<void> savePlants(String key, List<PlantModel> plants) async {
     final data = plants.map((plant) {
       return {
         'id': plant.id,
@@ -33,11 +30,24 @@ class HomeCacheService {
 
     return cachedData
         .whereType<Map>()
-        .map(
-          (item) => PlantModel.fromJson(
-            Map<String, dynamic>.from(item),
-          ),
-        )
+        .map((item) => PlantModel.fromJson(Map<String, dynamic>.from(item)))
         .toList();
+  }
+
+  Future<void> savePlantDetails(
+    String plantKey,
+    Map<String, dynamic> details,
+  ) async {
+    await _box.put('plant_details_$plantKey', details);
+  }
+
+  Map<String, dynamic>? getPlantDetails(String plantKey) {
+    final cachedData = _box.get('plant_details_$plantKey');
+
+    if (cachedData is Map) {
+      return Map<String, dynamic>.from(cachedData);
+    }
+
+    return null;
   }
 }

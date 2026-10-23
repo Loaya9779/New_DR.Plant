@@ -1,6 +1,7 @@
 import 'package:dr_plant/core/constants/app_theme.dart';
 import 'package:dr_plant/features/auth/cubit/auth_cubit.dart';
 import 'package:dr_plant/features/auth/presentation/pages/auth_page.dart';
+import 'package:dr_plant/features/diagnosis/presentation/pages/diagnosis_page.dart';
 import 'package:dr_plant/features/home/logic/home_cubit/home_cubit.dart';
 import 'package:dr_plant/features/home/logic/home_header_cubit/home_headr_cubit.dart';
 import 'package:dr_plant/features/home/presentation/page/home_page.dart';
@@ -38,6 +39,7 @@ class DrPlantApp extends StatelessWidget {
           '/auth': (context) => const AuthPage(),
           '/home': (context) => const HomePage(),
           '/all_plants': (context) => const AllPlantsPage(),
+          '/scan': (context) => const DiagnosisPage(),
         },
         theme: AppTheme.light,
         debugShowCheckedModeBanner: false,
