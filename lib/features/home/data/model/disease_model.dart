@@ -1,59 +1,64 @@
+import 'package:dr_plant/features/home/data/model/disease_image_model.dart';
 
 class DiseaseModel {
   final int id;
-  final String name;
+  final String commonName;
   final String scientificName;
+  final List<String> otherNames;
+  final String? family;
   final String? description;
   final String? solution;
-  final String? imageUrl;
+  final List<String> hosts;
+  final List<DiseaseImageModel> images;
 
   const DiseaseModel({
     required this.id,
-    required this.name,
+    required this.commonName,
     required this.scientificName,
-    this.description,
-    this.solution,
-    this.imageUrl,
+    required this.otherNames,
+    required this.family,
+    required this.description,
+    required this.solution,
+    required this.hosts,
+    required this.images,
   });
 
   factory DiseaseModel.fromJson(Map<String, dynamic> json) {
-    final images = json['images'];
-    String? imageUrl;
-
-    if (images is List && images.isNotEmpty) {
-      final image = images.first;
-
-      if (image is Map) {
-        imageUrl = image['regular_url'] as String? ??
-            image['medium_url'] as String? ??
-            image['small_url'] as String?;
-      }
-    }
-
     return DiseaseModel(
-      id: json['id'] as int? ?? 0,
-      name: json['common_name'] as String? ?? 'Unknown Disease',
-      scientificName: json['scientific_name'] as String? ??
-          'Scientific name unavailable',
-      description: _parseText(json['description']),
-      solution: _parseText(json['solution']),
-      imageUrl: imageUrl,
+      id: json['id'] is int
+          ? json['id'] as int
+          : int.tryParse('${json['id']}') ?? 0,
+      commonName: json['common_name']?.toString() ?? '',
+      scientificName: json['scientific_name']?.toString().trim() ?? '',
+      otherNames: (json['other_name'] as List? ?? [])
+          .map((item) => item.toString())
+          .toList(),
+      family: json['family']?.toString(),
+      description: json['description']?.toString(),
+      solution: json['solution']?.toString(),
+      hosts: (json['host'] as List? ?? [])
+          .map((item) => item.toString())
+          .toList(),
+     images: (json['images'] as List? ?? [])
+    .whereType<Map>()
+    .map(
+      (item) => DiseaseImageModel.fromJson(
+        Map<String, dynamic>.from(item),
+      ),
+    )
+    .toList(),
     );
   }
 
-  static String? _parseText(dynamic value) {
-    if (value is String) {
-      return value;
-    }
+  String? get imageUrl {
+    if (images.isEmpty) return null;
 
-    if (value is List) {
-      return value
-          .whereType<Map>()
-          .map((item) => item['description']?.toString() ?? '')
-          .where((text) => text.isNotEmpty)
-          .join('\n\n');
-    }
+    final image = images.first;
 
-    return null;
+    return image.regularUrl ??
+        image.mediumUrl ??
+        image.smallUrl ??
+        image.thumbnail ??
+        image.originalUrl;
   }
 }

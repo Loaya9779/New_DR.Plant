@@ -39,7 +39,6 @@ class _HomePageState extends State<HomePage> {
                     : state is HomeError
                         ? state.plants
                         : <PlantModel>[];
-
             final List<DiseaseModel> diseases = state is HomeSuccess
                 ? state.diseases
                 : state is HomeLoading
@@ -59,7 +58,7 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(height: 24),
                   PopularPlantsSection(plants: plants),
                   const SizedBox(height: 24),
-                  CommonDiseasesSection(diseases: diseases),
+                  CommonDiseasesSection(),
                 ],
               ),
             );

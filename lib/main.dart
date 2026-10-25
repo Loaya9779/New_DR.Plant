@@ -1,7 +1,11 @@
 import 'package:dr_plant/core/constants/app_theme.dart';
 import 'package:dr_plant/features/auth/cubit/auth_cubit.dart';
 import 'package:dr_plant/features/auth/presentation/pages/auth_page.dart';
+import 'package:dr_plant/features/diagnosis/logic/cubit/diagnosis_cubit.dart';
 import 'package:dr_plant/features/diagnosis/presentation/pages/diagnosis_page.dart';
+import 'package:dr_plant/features/diseases/cubit/diseases_cubit.dart';
+import 'package:dr_plant/features/diseases/data/services/disease_data_source.dart';
+import 'package:dr_plant/features/diseases/presentation/all_diseases_page.dart';
 import 'package:dr_plant/features/home/logic/home_cubit/home_cubit.dart';
 import 'package:dr_plant/features/home/logic/home_header_cubit/home_headr_cubit.dart';
 import 'package:dr_plant/features/home/presentation/page/home_page.dart';
@@ -33,13 +37,17 @@ class DrPlantApp extends StatelessWidget {
           create: (context) => HomeCubit()..getHomeData(),
         ),
         BlocProvider<HomeHeaderCubit>(create: (context) => HomeHeaderCubit()),
-      ],
+        BlocProvider<DiseaseCubit>(
+          create: (context) => DiseaseCubit(DiseaseDataSource())..getDiseases(),
+        ),
+        BlocProvider<DiagnosisCubit>(create: (context) => DiagnosisCubit()),      ],
       child: MaterialApp(
         routes: {
           '/auth': (context) => const AuthPage(),
           '/home': (context) => const HomePage(),
           '/all_plants': (context) => const AllPlantsPage(),
           '/scan': (context) => const DiagnosisPage(),
+          '/all_diseases': (context) => const AllDiseasesPage(),
         },
         theme: AppTheme.light,
         debugShowCheckedModeBanner: false,

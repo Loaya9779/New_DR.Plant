@@ -1,4 +1,4 @@
-
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dr_plant/core/constants/app_colors.dart';
 import 'package:dr_plant/core/constants/app_dimensions.dart';
 import 'package:dr_plant/core/constants/app_text_styles.dart';
@@ -28,9 +28,7 @@ class DiseaseCard extends StatelessWidget {
       width: 230,
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(
-          AppDimensions.radiusMD,
-        ),
+        borderRadius: BorderRadius.circular(AppDimensions.radiusMD),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -42,12 +40,14 @@ class DiseaseCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 if (imageUrl != null && imageUrl!.isNotEmpty)
-                  Image.network(
-                    imageUrl!,
+                  CachedNetworkImage(
+                    imageUrl: imageUrl!,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return _buildPlaceholder();
-                    },
+                    placeholder: (_, __) =>
+                        const Center(child: CircularProgressIndicator()),
+                    errorWidget: (_, __, ___) => const Center(
+                      child: Icon(Icons.image_not_supported_outlined, size: 48),
+                    ),
                   )
                 else
                   _buildPlaceholder(),
@@ -80,9 +80,7 @@ class DiseaseCard extends StatelessWidget {
           Expanded(
             flex: 4,
             child: Padding(
-              padding: const EdgeInsets.all(
-                AppDimensions.spaceXS,
-              ),
+              padding: const EdgeInsets.all(AppDimensions.spaceXS),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -92,16 +90,12 @@ class DiseaseCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.label,
                   ),
-                  const SizedBox(
-                    height: AppDimensions.spaceXXS,
-                  ),
+                  const SizedBox(height: AppDimensions.spaceXXS),
                   Text(
                     scientificName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.bodySmall.copyWith(
-                      fontSize: 10,
-                    ),
+                    style: AppTextStyles.bodySmall.copyWith(fontSize: 10),
                   ),
                   const Spacer(),
                   SizedBox(
@@ -123,9 +117,7 @@ class DiseaseCard extends StatelessWidget {
                               actionText,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.label.copyWith(
-                                fontSize: 10,
-                              ),
+                              style: AppTextStyles.label.copyWith(fontSize: 10),
                             ),
                           ),
                           const Icon(

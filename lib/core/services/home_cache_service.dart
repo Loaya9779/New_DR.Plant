@@ -18,11 +18,11 @@ class HomeCacheService {
       };
     }).toList();
 
-    await _box.put(key, data);
+    await _box.put('plants_$key', data);
   }
 
   List<PlantModel> getPlants(String key) {
-    final cachedData = _box.get(key);
+    final cachedData = _box.get('plants_$key');
 
     if (cachedData is! List) {
       return [];
@@ -30,7 +30,11 @@ class HomeCacheService {
 
     return cachedData
         .whereType<Map>()
-        .map((item) => PlantModel.fromJson(Map<String, dynamic>.from(item)))
+        .map(
+          (item) => PlantModel.fromJson(
+            Map<String, dynamic>.from(item),
+          ),
+        )
         .toList();
   }
 
@@ -49,5 +53,13 @@ class HomeCacheService {
     }
 
     return null;
+  }
+
+  Future<void> clearPlants(String key) async {
+    await _box.delete('plants_$key');
+  }
+
+  Future<void> clearPlantDetails(String plantKey) async {
+    await _box.delete('plant_details_$plantKey');
   }
 }
