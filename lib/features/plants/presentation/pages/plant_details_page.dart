@@ -1,6 +1,7 @@
 import 'package:dr_plant/core/constants/app_colors.dart';
 import 'package:dr_plant/features/home/data/model/plant_model.dart';
 import 'package:dr_plant/features/plants/cubit/plant_cubit.dart';
+import 'package:dr_plant/features/plants/cubit/plant_states.dart';
 import 'package:dr_plant/features/plants/presentation/widgets/plant_details_content.dart';
 import 'package:dr_plant/features/plants/presentation/widgets/plant_details_header.dart';
 import 'package:flutter/material.dart';

@@ -1,3 +1,5 @@
+
+import 'package:dr_plant/core/services/home_cache_service.dart';
 import 'package:dr_plant/features/home/data/model/disease_model.dart';
 import 'package:dr_plant/features/home/data/model/plant_model.dart';
 import 'package:dr_plant/features/home/data/services/dio_client.dart';
@@ -5,6 +7,7 @@ import 'package:flutter/foundation.dart';
 
 class HomeRemoteDataSource {
   final DioClient client;
+  final HomeCacheService cacheService = HomeCacheService();
 
   HomeRemoteDataSource(this.client);
 
@@ -12,7 +15,10 @@ class HomeRemoteDataSource {
 
   final Map<String, Map<String, dynamic>> _cachedPlantDetails = {};
 
-  Future<List<PlantModel>> getPlants({int page = 1, String? query}) async {
+  Future<List<PlantModel>> getPlants({
+    int page = 1,
+    String? query,
+  }) async {
     try {
       if (_cachedPlants == null) {
         final response = await client.get('/plants/index.json');
@@ -38,10 +44,12 @@ class HomeRemoteDataSource {
 
           final slug = (item['slug'] ?? '').toString();
           final scientificName =
-              (item['scientificName'] ?? item['scientific_name'] ?? '')
+              (item['scientificName'] ??
+                      item['scientific_name'] ??
+                      '')
                   .toString();
-          final commonName = (item['commonName'] ?? item['name'] ?? '')
-              .toString();
+          final commonName =
+              (item['commonName'] ?? item['name'] ?? '').toString();
 
           return slug.toLowerCase().contains(search) ||
               scientificName.toLowerCase().contains(search) ||
@@ -59,7 +67,7 @@ class HomeRemoteDataSource {
       final end = (start + pageSize).clamp(0, data.length);
       final pageData = data.sublist(start, end);
 
-      final plants = await Future.wait(
+      return await Future.wait(
         pageData.map((plant) async {
           final item = Map<String, dynamic>.from(plant);
           final slug = (item['slug'] ?? '').toString();
@@ -68,40 +76,46 @@ class HomeRemoteDataSource {
             return PlantModel.fromJson(item);
           }
 
-          try {
-            Map<String, dynamic> details;
+          Map<String, dynamic>? details;
 
-            if (_cachedPlantDetails.containsKey(slug)) {
-              details = _cachedPlantDetails[slug]!;
-            } else {
+          try {
+            details = _cachedPlantDetails[slug] ??
+                cacheService.getPlantDetails(slug);
+
+            if (details == null) {
               final response = await client.get('/plants/$slug.json');
 
               if (response.data is! Map) {
-                throw const FormatException('Invalid plant details response');
+                throw const FormatException(
+                  'Invalid plant details response',
+                );
               }
 
-              details = Map<String, dynamic>.from(response.data as Map);
+              details = Map<String, dynamic>.from(
+                response.data as Map,
+              );
 
-              _cachedPlantDetails[slug] = details;
+              await cacheService.savePlantDetails(slug, details);
             }
 
-            final combinedData = <String, dynamic>{
-              ...item,
-              ...details,
-              'id': item['id'] ?? details['id'],
-              'slug': slug,
-            };
-
-            return PlantModel.fromJson(combinedData);
+            _cachedPlantDetails[slug] = details;
           } catch (error) {
             debugPrint('Plant details failed for $slug: $error');
 
-            return PlantModel.fromJson(item);
+            details = _cachedPlantDetails[slug] ??
+                cacheService.getPlantDetails(slug);
           }
+
+          final combinedData = <String, dynamic>{
+            ...item,
+            if (details != null) ...details,
+            'id': item['id'] ?? details?['id'],
+            'slug': slug,
+          };
+
+          return PlantModel.fromJson(combinedData);
         }),
       );
-
-      return plants;
     } catch (error) {
       debugPrint('PlantSolve error: $error');
       rethrow;
@@ -109,24 +123,38 @@ class HomeRemoteDataSource {
   }
 
   Future<Map<String, dynamic>> getPlantDetails(String slug) async {
-    if (_cachedPlantDetails.containsKey(slug)) {
-      return _cachedPlantDetails[slug]!;
+    final cachedDetails = _cachedPlantDetails[slug] ??
+        cacheService.getPlantDetails(slug);
+
+    if (cachedDetails != null) {
+      _cachedPlantDetails[slug] = cachedDetails;
+      return cachedDetails;
     }
 
     final response = await client.get('/plants/$slug.json');
 
     if (response.data is! Map) {
-      throw const FormatException('Invalid plant details response');
+      throw const FormatException(
+        'Invalid plant details response',
+      );
     }
 
-    final details = Map<String, dynamic>.from(response.data as Map);
+    final details = Map<String, dynamic>.from(
+      response.data as Map,
+    );
 
+    await cacheService.savePlantDetails(slug, details);
     _cachedPlantDetails[slug] = details;
 
     return details;
   }
 
-  Future<List<DiseaseModel>> getDiseases({int page = 1, String? query}) async {
-    throw UnsupportedError('Disease endpoint has not been implemented.');
+  Future<List<DiseaseModel>> getDiseases({
+    int page = 1,
+    String? query,
+  }) async {
+    throw UnsupportedError(
+      'Disease endpoint has not been implemented.',
+    );
   }
 }

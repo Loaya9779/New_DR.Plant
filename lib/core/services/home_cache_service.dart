@@ -8,7 +8,7 @@ class HomeCacheService {
 
   Future<void> savePlants(String key, List<PlantModel> plants) async {
     final data = plants.map((plant) {
-      return {
+      return <String, dynamic>{
         'id': plant.id,
         'name': plant.name,
         'scientificName': plant.scientificName,
@@ -24,18 +24,11 @@ class HomeCacheService {
   List<PlantModel> getPlants(String key) {
     final cachedData = _box.get('plants_$key');
 
-    if (cachedData is! List) {
-      return [];
-    }
+    if (cachedData is! List) return [];
 
-    return cachedData
-        .whereType<Map>()
-        .map(
-          (item) => PlantModel.fromJson(
-            Map<String, dynamic>.from(item),
-          ),
-        )
-        .toList();
+    return cachedData.whereType<Map>().map((item) {
+      return PlantModel.fromJson(Map<String, dynamic>.from(item));
+    }).toList();
   }
 
   Future<void> savePlantDetails(
