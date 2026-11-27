@@ -33,13 +33,17 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _checkSession() async {
     await Future.delayed(AppConstants.splashAnimationDuration);
 
-    final isLoggedIn = await SessionService.isLoggedIn();
+    final onboardingDone = await SessionService.isOnboardingCompleted();
 
-    debugPrint('SAVED LOGIN SESSION: $isLoggedIn');
+    final isLoggedIn = await SessionService.isLoggedIn();
 
     if (!mounted) return;
 
-    Navigator.pushReplacementNamed(context, isLoggedIn ? '/home' : '/auth');
+    if (!onboardingDone) {
+      Navigator.pushReplacementNamed(context, '/onboarding');
+    } else {
+      Navigator.pushReplacementNamed(context, isLoggedIn ? '/home' : '/auth');
+    }
   }
 
   @override

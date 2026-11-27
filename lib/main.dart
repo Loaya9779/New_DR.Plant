@@ -9,7 +9,9 @@ import 'package:dr_plant/features/diseases/presentation/all_diseases_page.dart';
 import 'package:dr_plant/features/home/logic/home_cubit/home_cubit.dart';
 import 'package:dr_plant/features/home/logic/home_header_cubit/home_headr_cubit.dart';
 import 'package:dr_plant/features/home/presentation/page/home_page.dart';
+import 'package:dr_plant/features/onboarding/presentation/page/onboarding_screen.dart';
 import 'package:dr_plant/features/plants/presentation/pages/all_plants_page.dart';
+import 'package:dr_plant/features/soil_monitoring/presentation/pages/soil_monitoring_page.dart';
 import 'package:dr_plant/features/splash/splash_screen.dart';
 import 'package:dr_plant/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -44,6 +46,8 @@ class DrPlantApp extends StatelessWidget {
       child: MaterialApp(
         routes: {
           '/auth': (context) => const AuthPage(),
+          '/onboarding': (context) => const OnboardingScreen(),
+          'soil_monitoring':(context) => PlantHealthScreen(),
           '/home': (context) => const HomePage(),
           '/all_plants': (context) => const AllPlantsPage(),
           '/scan': (context) => const DiagnosisPage(),
