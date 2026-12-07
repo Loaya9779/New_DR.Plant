@@ -1,10 +1,19 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'dashboard_card.dart';
 
 class RecommendationsCard extends StatelessWidget {
-  const RecommendationsCard({super.key});
+  final double? moisture;
+
+  const RecommendationsCard({super.key, this.moisture});
+
+  String get _moistureTip {
+    final m = moisture;
+    if (m == null) return 'Waiting for readings from the sensor.';
+    if (m < 40) return 'Soil is dry. Irrigate the plants.';
+    if (m > 70) return 'Soil is too wet. Hold irrigation and check drainage.';
+    return 'Moisture is suitable. Keep the regular irrigation.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +37,8 @@ class RecommendationsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          _tip('Maintain regular irrigation to prevent soil dryness.'),
-          _tip('Soil pH 6.5 is suitable for tomato plants.'),
-          _tip('Monitor nutrient levels regularly.'),
+          _tip(_moistureTip),
+          _tip('pH and nutrient advice needs a pH / NPK sensor.'),
         ],
       ),
     );
@@ -68,3 +76,4 @@ class RecommendationsCard extends StatelessWidget {
     );
   }
 }
+

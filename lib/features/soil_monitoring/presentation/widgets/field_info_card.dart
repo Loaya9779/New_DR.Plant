@@ -1,10 +1,19 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'dashboard_card.dart';
 
 class FieldInfoCard extends StatelessWidget {
-  const FieldInfoCard({super.key});
+  final DateTime? lastUpdate;
+
+  const FieldInfoCard({super.key, this.lastUpdate});
+
+  String _ago() {
+    if (lastUpdate == null) return 'No reading yet';
+    final s = DateTime.now().difference(lastUpdate!).inSeconds;
+    if (s < 5) return 'Just now';
+    if (s < 60) return '$s seconds ago';
+    return '${s ~/ 60} minutes ago';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +39,10 @@ class FieldInfoCard extends StatelessWidget {
           const SizedBox(height: 8),
           const Text('Sensor ID: SP32 - MOOCM'),
           const SizedBox(height: 8),
-          const Text('Last Reading: 5 minutes ago'),
+          Text('Last Reading: ${_ago()}'),
         ],
       ),
     );
   }
 }
+

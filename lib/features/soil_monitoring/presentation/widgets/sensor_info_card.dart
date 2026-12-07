@@ -1,10 +1,18 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'dashboard_card.dart';
 
 class SensorInfoCard extends StatelessWidget {
-  const SensorInfoCard({super.key});
+  final bool connected;
+  final bool connecting;
+  final String? raw; // TEMP debug
+
+  const SensorInfoCard({
+    super.key,
+    this.connected = false,
+    this.connecting = false,
+    this.raw,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,23 +28,43 @@ class SensorInfoCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          const Row(
+          Row(
             children: [
-              Icon(Icons.circle, color: Colors.green, size: 10),
-              SizedBox(width: 8),
-              Text('Connection Status: Connected'),
+              Icon(
+                Icons.circle,
+                color: connected ? Colors.green : Colors.red,
+                size: 10,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Connection Status: '
+                '${connected ? 'Connected' : connecting ? 'Searching...' : 'Disconnected'}',
+              ),
             ],
           ),
           const SizedBox(height: 12),
           const Row(
             children: [
-              Icon(Icons.wifi, color: AppColors.primary),
+              Icon(Icons.bluetooth, color: AppColors.primary),
               SizedBox(width: 8),
-              Text('Signal Quality: Excellent'),
+              Text('Link: Bluetooth (BLE)'),
             ],
           ),
+          if (raw != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              raw!,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 10,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 }
+

@@ -1,10 +1,20 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'dashboard_card.dart';
 
 class SoilQualityCard extends StatelessWidget {
-  const SoilQualityCard({super.key});
+  final double? moisture;
+  final bool connected;
+
+  const SoilQualityCard({super.key, this.moisture, this.connected = false});
+
+  String get _status {
+    final m = moisture;
+    if (m == null) return 'No data';
+    if (m < 30) return 'Dry';
+    if (m < 40) return 'Low';
+    return m <= 70 ? 'Good' : 'Wet';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +30,7 @@ class SoilQualityCard extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           const Text(
-            'General evaluation of current soil condition',
+            'Based on soil moisture only (no pH / NPK sensor)',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppColors.textSecondary,
@@ -35,32 +45,32 @@ class SoilQualityCard extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                const SizedBox.expand(
+                SizedBox.expand(
                   child: CircularProgressIndicator(
-                    value: 0.88,
+                    value: ((moisture ?? 0) / 100).clamp(0.0, 1.0),
                     strokeWidth: 10,
                     backgroundColor: AppColors.surface,
                     color: AppColors.primary,
                     strokeCap: StrokeCap.round,
                   ),
                 ),
-                const Column(
+                Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.eco,
                       color: AppColors.primary,
                     ),
                     Text(
-                      '88%',
-                      style: TextStyle(
+                      moisture == null ? '—' : '${moisture!.round()}%',
+                      style: const TextStyle(
                         fontSize: 30,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      'Excellent',
-                      style: TextStyle(
+                      _status,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontSize: 12,
                       ),
@@ -79,11 +89,11 @@ class SoilQualityCard extends StatelessWidget {
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Text(
-              'Current soil indicators are in good condition. '
-              'The plant is growing normally. Continue monitoring '
-              'moisture and nutrient levels.',
-              style: TextStyle(
+            child: Text(
+              connected
+                  ? 'Showing live soil moisture from the sensor.'
+                  : 'Sensor not connected. Tap Connect to ESP32 below.',
+              style: const TextStyle(
                 fontSize: 12,
                 height: 1.5,
               ),
@@ -94,3 +104,4 @@ class SoilQualityCard extends StatelessWidget {
     );
   }
 }
+

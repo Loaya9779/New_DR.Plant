@@ -1,33 +1,82 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'dashboard_card.dart';
 
 class SoilMetricsSection extends StatelessWidget {
-  const SoilMetricsSection({super.key});
+  final double? moisture;
+  final double? temperature;
+  final double? humidity;
+
+  const SoilMetricsSection({
+    super.key,
+    this.moisture,
+    this.temperature,
+    this.humidity,
+  });
+
+  String _fmt(double? v, String unit) =>
+      v == null ? '—' : '${v.round()}$unit';
+
+  String get _status {
+    final m = moisture;
+    if (m == null) return 'No data';
+    if (m < 30) return 'Dry';
+    if (m < 40) return 'Low';
+    return m <= 70 ? 'Good' : 'Wet';
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
-        Expanded(
-          child: _metricCard(
-            icon: Icons.water_drop,
-            title: 'Soil Moisture',
-            value: '68%',
-            subtitle: 'Suitable moisture level',
-            status: 'Good',
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: _metricCard(
+                icon: Icons.water_drop,
+                title: 'Soil Moisture',
+                value: _fmt(moisture, '%'),
+                subtitle: moisture == null
+                    ? 'Waiting for sensor'
+                    : 'Soil moisture level',
+                status: _status,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _metricCard(
+                icon: Icons.thermostat,
+                title: 'Temperature',
+                value: _fmt(temperature, '°C'),
+                subtitle: 'Air temperature',
+                status: temperature == null ? 'No data' : 'Live',
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _metricCard(
-            icon: Icons.science_outlined,
-            title: 'Soil pH',
-            value: '6.5',
-            subtitle: 'Acidity level',
-            status: 'Excellent',
-          ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _metricCard(
+                icon: Icons.cloud_outlined,
+                title: 'Air Humidity',
+                value: _fmt(humidity, '%'),
+                subtitle: 'Relative humidity',
+                status: humidity == null ? 'No data' : 'Live',
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _metricCard(
+                icon: Icons.science_outlined,
+                title: 'Soil pH',
+                value: '—',
+                subtitle: 'Acidity level',
+                status: 'No sensor',
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -83,3 +132,4 @@ class SoilMetricsSection extends StatelessWidget {
     );
   }
 }
+

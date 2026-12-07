@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.example.dr_plant"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

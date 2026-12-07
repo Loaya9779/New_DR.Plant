@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'dashboard_card.dart';
@@ -19,12 +18,16 @@ class NutrientAnalysisCard extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          const Text(
+            'NPK sensor not connected',
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+          ),
           const SizedBox(height: 20),
-          _nutrient('Nitrogen (N)', 'Medium', 0.72),
+          _nutrient('Nitrogen (N)', '—', 0),
           const SizedBox(height: 20),
-          _nutrient('Phosphorus (P)', 'Good', 0.65),
+          _nutrient('Phosphorus (P)', '—', 0),
           const SizedBox(height: 20),
-          _nutrient('Potassium (K)', 'Excellent', 0.82),
+          _nutrient('Potassium (K)', '—', 0),
         ],
       ),
     );
@@ -61,3 +64,4 @@ class NutrientAnalysisCard extends StatelessWidget {
     );
   }
 }
+

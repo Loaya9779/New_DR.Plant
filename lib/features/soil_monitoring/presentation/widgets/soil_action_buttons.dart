@@ -1,13 +1,18 @@
-
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class SoilActionButtons extends StatelessWidget {
+  final bool connected;
+  final bool connecting;
+  final VoidCallback? onConnect;
   final VoidCallback? onRefresh;
   final VoidCallback? onHistory;
 
   const SoilActionButtons({
     super.key,
+    this.connected = false,
+    this.connecting = false,
+    this.onConnect,
     this.onRefresh,
     this.onHistory,
   });
@@ -20,9 +25,20 @@ class SoilActionButtons extends StatelessWidget {
           width: double.infinity,
           height: 50,
           child: ElevatedButton.icon(
-            onPressed: onRefresh,
-            icon: const Icon(Icons.refresh),
-            label: const Text('Refresh Current Readings'),
+            onPressed: connecting
+                ? null
+                : () {
+                    if (!connected) onConnect?.call();
+                    onRefresh?.call();
+                  },
+            icon: Icon(connected ? Icons.refresh : Icons.bluetooth),
+            label: Text(
+              connecting
+                  ? 'Searching for ESP32...'
+                  : connected
+                  ? 'Refresh Current Readings'
+                  : 'Connect to ESP32',
+            ),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,

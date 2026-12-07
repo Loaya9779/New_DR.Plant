@@ -40,8 +40,8 @@ class PlantClassifier {
 
       if (inputShape.length != 4 ||
           inputShape[0] != 1 ||
-          inputShape[1] != 224 ||
-          inputShape[2] != 224 ||
+          inputShape[1] != 320 ||
+          inputShape[2] != 320 ||
           inputShape[3] != 3) {
         throw StateError(
           'Unexpected model input shape: $inputShape',
@@ -81,15 +81,15 @@ class PlantClassifier {
 
     final resized = img.copyResize(
       decoded,
-      width: 224,
-      height: 224,
+      width: 320,
+      height: 320,
     );
 
     final input = [
       List.generate(
-        224,
+        320,
         (y) => List.generate(
-          224,
+          320,
           (x) {
             final pixel = resized.getPixel(x, y);
 
